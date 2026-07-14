@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== CellGuard Design Tokens (matching landing page) ===== */
+:root {
+  --paper: #EDF0E9;
+  --paper-raised: #F6F8F4;
+  --ink: #16201B;
+  --ink-soft: #47564B;
+  --grid: #D3DBCC;
+  --line: #B9C4B1;
+  --charge: #1F7A5C;
+  --charge-soft: #E4EFE8;
+  --warn: #C97A2B;
+  --critical: #B23A3A;
+  --volt: #2B5FA8;
+
+  --pcb: #10201A;
+  --pcb-raised: #16281F;
+  --pcb-line: #2A4438;
+  --pcb-text: #DCE8DE;
+  --pcb-trace: #3E9A75;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 10px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Hero grid pattern */
+  .hero-bg-grid {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(ellipse 80% 60% at 30% 20%, black 0%, transparent 70%);
+    opacity: 0.7;
+  }
+
+  /* Pulsing dot */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--charge);
+    box-shadow: 0 0 0 3px var(--charge-soft);
+    animation: pulse-dot 2.4s ease-in-out infinite;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--charge);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--volt);
+    outline-offset: 3px;
+  }
+}
+
+/* ===== Panel / Card ===== */
+.paper-panel {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 18px rgba(22, 32, 27, 0.07);
+}
+
+.paper-panel-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.paper-panel-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(22, 32, 27, 0.11);
+  border-color: var(--charge);
+}
+
+/* ===== Buttons ===== */
+.btn-charge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+  font-family: var(--font-body);
+}
+
+.btn-charge:hover {
+  background: var(--charge);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  font-family: var(--font-body);
+}
+
+.btn-ghost:hover {
+  border-color: var(--charge);
+  color: var(--charge);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  background: rgba(178, 58, 58, 0.08);
+  color: var(--critical);
+  border: 1px solid rgba(178, 58, 58, 0.2);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  font-family: var(--font-body);
+}
+
+.btn-danger:hover {
+  background: rgba(178, 58, 58, 0.14);
+}
+
+/* ===== Mono labels ===== */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.mono-label-charge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--charge);
+}
+
+.cycle-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--charge);
+  background: var(--charge-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* ===== Status badge ===== */
+.status-good {
+  color: var(--charge);
+  background: var(--charge-soft);
+  border: 1px solid rgba(31, 122, 92, 0.25);
+}
+
+.status-warning {
+  color: var(--warn);
+  background: rgba(201, 122, 43, 0.1);
+  border: 1px solid rgba(201, 122, 43, 0.25);
+}
+
+.status-critical {
+  color: var(--critical);
+  background: rgba(178, 58, 58, 0.08);
+  border: 1px solid rgba(178, 58, 58, 0.2);
+}
+
+/* ===== Chat bubbles ===== */
+.bubble-user {
+  background: var(--charge);
+  color: var(--paper);
+  border-radius: 14px 14px 2px 14px;
+}
+
+.bubble-assistant {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 14px 14px 14px 2px;
+}
+
+/* ===== Audio Waveform Animation ===== */
+@keyframes audio-wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1.0); }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: audio-wave 1.2s ease-in-out infinite;
+  background: var(--charge);
+}
+
+.wave-bar:nth-child(1) { animation-delay: 0.1s; }
+.wave-bar:nth-child(2) { animation-delay: 0.3s; }
+.wave-bar:nth-child(3) { animation-delay: 0.6s; }
+.wave-bar:nth-child(4) { animation-delay: 0.2s; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; }
+.wave-bar:nth-child(6) { animation-delay: 0.7s; }
+.wave-bar:nth-child(7) { animation-delay: 0.5s; }
+.wave-bar:nth-child(8) { animation-delay: 0.15s; }
+.wave-bar:nth-child(9) { animation-delay: 0.35s; }
+.wave-bar:nth-child(10) { animation-delay: 0.55s; }
+
+/* ===== Listening / Speaking states ===== */
+@keyframes ring-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.ring-ping {
+  animation: ring-ping 1.4s ease-out infinite;
+}
+
+/* ===== Upload area ===== */
+.upload-drop {
+  background: var(--paper);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.upload-drop:hover {
+  border-color: var(--charge);
+  background: var(--charge-soft);
+}
+
+/* ===== Misc ===== */
+.ink-underline {
+  background: linear-gradient(transparent 62%, var(--charge-soft) 62%);
+}
+
+/* Recharts override to match paper theme */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--grid) !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--paper-raised) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  color: var(--ink) !important;
+}
